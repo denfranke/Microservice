@@ -1,0 +1,20 @@
+package ru.netology.repository;
+
+import org.springframework.stereotype.Repository;
+import ru.netology.Order;
+import ru.netology.OrderItems;
+
+
+import java.util.Map;
+import java.util.Optional;
+
+@Repository
+public class OrderRepository {
+    private final Map<Integer, Order> orders = Map.of(1, new Order(1, 1, 600, "",
+                    new OrderItems("Denis", 10, 10)),
+            2, new Order(2, 2, 10, "", new OrderItems("Denis", 10, 10)));
+
+    public Optional<Order> getById(int userId) {
+        return Optional.ofNullable(orders.get(userId));
+    }
+}
